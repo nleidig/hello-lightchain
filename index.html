@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hello Lightchain</title>
+</head>
+<body>
+  <div id="out">Loading...</div>
+  <script type="module">
+    import { ethers } from "https://cdn.jsdelivr.net/npm/ethers@6/+esm";
+    const provider = new ethers.JsonRpcProvider("https://rpc.mainnet.lightchain.ai");
+    const abi = ["function message() view returns (string)"];
+    const contract = new ethers.Contract("0x60a6B534b25132562aFEbE9b3a7430b9bB2153ab", abi, provider);
+    document.getElementById("out").innerText = await contract.message();
+  </script>
+</body>
+</html>
